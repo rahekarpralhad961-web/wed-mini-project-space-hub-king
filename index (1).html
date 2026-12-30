@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Hub — Fresh Food, Made Hot</title>
+<meta name="description" content="Spice Hub, Pune. Pizza, Burger and French Fries — order a demo meal from our menu.">
+<style>
+:root{
+  --maroon:#7f1d1d;
+  --maroon-deep:#5a1111;
+  --ink:#17110f;
+  --ink-soft:#4b413c;
+  --cream:#fff7ed;
+  --paper:#fffdf9;
+  --amber:#e8a33d;
+  --green:#15803d;
+  --line:#f0e0cd;
+  --shadow:0 18px 40px -22px rgba(60,20,10,.45);
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+button{font:inherit;cursor:pointer;border:none;}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px;}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto;}
+
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,247,237,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  display:flex;align-items:center;gap:18px;
+  padding:14px 0;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;}
+.brand-mark{
+  width:40px;height:40px;border-radius:12px;background:var(--maroon);
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;
+  font-family:Georgia,serif;
+}
+.brand-name{font-family:Georgia,serif;font-size:20px;font-weight:700;line-height:1.1;}
+.brand-name small{display:block;font-family:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;}
+.nav{display:flex;gap:6px;align-items:center;}
+.nav a{
+  text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-soft);
+  padding:8px 12px;border-radius:999px;transition:background .18s,color .18s;
+}
+.nav a:hover{background:#fff;color:var(--maroon);}
+.cart-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:#fff;border-radius:999px;
+  padding:10px 16px;font-weight:600;font-size:15px;
+  transition:transform .15s,background .18s;
+}
+.cart-btn:hover{background:#000;}
+.cart-btn.bump{transform:scale(1.06);}
+.cart-btn .badge{
+  background:var(--amber);color:#2b1600;border-radius:999px;
+  min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 40px;}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--maroon);background:#fde9d3;border-radius:999px;padding:6px 14px;
+}
+.hero h1{
+  font-size:clamp(34px,5.2vw,56px);line-height:1.05;margin:18px 0 16px;
+}
+.hero h1 em{color:var(--maroon);font-style:italic;}
+.hero p.lede{font-size:17px;color:var(--ink-soft);max-width:52ch;margin:0 0 26px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;border-radius:12px;font-weight:700;font-size:16px;
+  text-decoration:none;transition:transform .15s,background .18s,box-shadow .18s;
+}
+.btn-primary{background:var(--maroon);color:#fff;box-shadow:0 14px 26px -16px rgba(127,29,29,.9);}
+.btn-primary:hover{background:var(--maroon-deep);transform:translateY(-1px);}
+.btn-ghost{background:#fff;color:var(--maroon);border:1.5px solid #edd9c2;}
+.btn-ghost:hover{border-color:var(--maroon);}
+.hero-facts{
+  display:flex;flex-wrap:wrap;gap:26px;margin-top:30px;
+  padding-top:22px;border-top:1px solid var(--line);
+}
+.hero-facts div{font-size:14px;color:var(--ink-soft);}
+.hero-facts strong{display:block;font-family:Georgia,serif;font-size:20px;color:var(--ink);}
+.hero-visual{position:relative;}
+.hero-photo{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px;
+  box-shadow:var(--shadow);
+}
+.hero-tag{
+  position:absolute;left:-14px;bottom:22px;background:var(--paper);
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:12px;
+}
+.hero-tag .dot{width:38px;height:38px;border-radius:12px;background:#fde9d3;display:grid;place-items:center;font-size:20px;}
+.hero-tag strong{display:block;font-size:15px;}
+.hero-tag span{font-size:12px;color:var(--ink-soft);}
+
+/* ---------- section heads ---------- */
+section{padding:56px 0;}
+.sec-head{max-width:56ch;margin-bottom:30px;}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 8px;}
+.sec-head p{margin:0;color:var(--ink-soft);}
+
+/* ---------- menu ---------- */
+.menu-grid{
+  display:grid;gap:22px;grid-template-columns:repeat(3,1fr);
+}
+.dish{
+  background:var(--paper);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  box-shadow:0 8px 24px -20px rgba(60,20,10,.6);
+  transition:transform .18s,box-shadow .18s;
+}
+.dish:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.dish-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2a1815;}
+.dish-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.dish:hover .dish-media img{transform:scale(1.05);}
+.price-pill{
+  position:absolute;top:14px;right:14px;background:rgba(255,253,249,.95);
+  color:var(--maroon);font-weight:800;font-size:15px;border-radius:999px;
+  padding:6px 14px;letter-spacing:.02em;
+}
+.dish-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;gap:6px;}
+.dish-body h3{margin:0;font-size:22px;}
+.dish-desc{margin:0;color:var(--ink-soft);font-size:14.5px;flex:1;}
+.dish-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;}
+.dish-foot .price{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--maroon);}
+.add-btn{
+  background:var(--ink);color:#fff;border-radius:11px;padding:11px 18px;
+  font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;
+  transition:background .18s,transform .15s;
+}
+.add-btn:hover{background:var(--maroon);}
+.add-btn:active{transform:scale(.97);}
+.add-btn.added{background:var(--green);}
+
+/* ---------- order band ---------- */
+.order-band{background:var(--ink);color:#fff;border-radius:30px;padding:40px;}
+.order-band .band-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.order-band h2{color:#fff;margin:0 0 8px;font-size:clamp(24px,3.2vw,34px);}
+.order-band p.sub{color:#d7c7bd;margin:0 0 26px;font-size:15px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:13px;font-weight:600;color:#e6d8cf;margin-bottom:6px;}
+.field input,.field textarea{
+  width:100%;background:#221916;border:1.5px solid #3b2b25;color:#fff;
+  border-radius:11px;padding:13px 14px;font:inherit;font-size:15px;
+  transition:border-color .18s,background .18s;
+}
+.field input::placeholder,.field textarea::placeholder{color:#8b776c;}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--amber);background:#1a1210;}
+.field textarea{min-height:96px;resize:vertical;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-msg{
+  display:none;margin:4px 0 14px;padding:12px 14px;border-radius:11px;
+  font-size:14px;font-weight:600;
+}
+.form-msg.error{display:block;background:#3b1414;color:#fca5a5;border:1px solid #7f1d1d;}
+.submit-btn{
+  width:100%;background:var(--amber);color:#2b1600;border-radius:12px;
+  padding:15px;font-weight:800;font-size:16px;margin-top:6px;
+  transition:filter .18s,transform .15s;
+}
+.submit-btn:hover{filter:brightness(1.06);}
+.submit-btn:active{transform:scale(.99);}
+.demo-note{font-size:12.5px;color:#a8968c;margin:12px 0 0;text-align:center;}
+
+/* ---------- success panel ---------- */
+.success{
+  display:none;background:#fff;color:var(--ink);border-radius:20px;padding:28px;
+}
+.success.show{display:block;animation:pop .28s ease-out;}
+@keyframes pop{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.success-icon{
+  width:56px;height:56px;border-radius:50%;background:#dcfce7;color:var(--green);
+  display:grid;place-items:center;font-size:28px;margin-bottom:14px;
+}
+.success h3{margin:0 0 6px;font-size:26px;color:var(--maroon);}
+.success .sub{color:var(--ink-soft);margin:0 0 18px;font-size:15px;}
+.success-list{list-style:none;margin:0 0 4px;padding:0;border-top:1px solid var(--line);}
+.success-list li{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;
+}
+.success-total{
+  display:flex;justify-content:space-between;padding:14px 0 4px;
+  font-weight:800;font-size:18px;
+}
+.success-again{
+  margin-top:18px;width:100%;background:#fde9d3;color:var(--maroon);
+  border-radius:11px;padding:13px;font-weight:700;font-size:15px;
+}
+.success-again:hover{background:#f9dcc0;}
+
+/* ---------- about / contact ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.info-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;
+}
+.info-card h2{margin:0 0 10px;font-size:26px;}
+.info-card p{margin:0 0 8px;color:var(--ink-soft);}
+.info-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+.info-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-soft);}
+.info-list .ic{font-size:18px;line-height:1.3;}
+
+/* ---------- footer ---------- */
+footer{background:#fffdf9;border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--ink-soft);font-size:14px;}
+footer p{margin:4px 0;}
+
+/* ---------- cart drawer ---------- */
+.backdrop{
+  position:fixed;inset:0;background:rgba(23,17,15,.55);opacity:0;visibility:hidden;
+  transition:opacity .22s,visibility .22s;z-index:80;
+}
+.backdrop.open{opacity:1;visibility:visible;}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:min(400px,100%);
+  background:var(--paper);z-index:90;display:flex;flex-direction:column;
+  transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+  box-shadow:-20px 0 60px -20px rgba(0,0,0,.5);
+}
+.drawer.open{transform:none;}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:20px 22px;border-bottom:1px solid var(--line);
+}
+.drawer-head h2{margin:0;font-size:22px;color:var(--maroon);}
+.drawer-close{background:#f7ebdd;border-radius:10px;width:36px;height:36px;font-size:18px;line-height:1;color:var(--ink);}
+.drawer-close:hover{background:#f0dcc7;}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 22px;}
+.cart-empty{text-align:center;color:var(--ink-soft);padding:40px 10px;font-size:15px;}
+.cart-empty span{display:block;font-size:34px;margin-bottom:10px;}
+.cart-line{
+  display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;
+}
+.cart-line img{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none;}
+.cart-line-info{flex:1;min-width:0;}
+.cart-line-info strong{display:block;font-size:15px;}
+.cart-line-info span{font-size:13px;color:var(--ink-soft);}
+.qty{display:inline-flex;align-items:center;gap:2px;background:#f7ebdd;border-radius:999px;padding:2px;}
+.qty button{
+  width:28px;height:28px;border-radius:50%;background:transparent;font-size:16px;
+  color:var(--maroon);font-weight:700;line-height:1;
+}
+.qty button:hover{background:#fff;}
+.qty b{min-width:20px;text-align:center;font-size:14px;}
+.line-total{font-weight:700;font-size:14.5px;min-width:56px;text-align:right;}
+.remove-btn{background:transparent;color:#b0a099;font-size:13px;text-decoration:underline;padding:2px;}
+.remove-btn:hover{color:var(--maroon);}
+.drawer-foot{padding:18px 22px 22px;border-top:1px solid var(--line);background:#fffdf9;}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:15px;color:var(--ink-soft);}
+.total-row strong{font-family:Georgia,serif;font-size:26px;color:var(--ink);}
+.checkout-btn{
+  width:100%;background:var(--maroon);color:#fff;border-radius:12px;padding:15px;
+  font-weight:800;font-size:16px;transition:background .18s;
+}
+.checkout-btn:hover{background:var(--maroon-deep);}
+.checkout-btn:disabled{background:#cdbab0;cursor:not-allowed;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;
+  font-size:14px;font-weight:600;z-index:120;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;box-shadow:0 10px 30px -12px rgba(0,0,0,.7);
+  max-width:calc(100% - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- floating cart (mobile) ---------- */
+.float-cart{
+  display:none;position:fixed;right:16px;bottom:16px;z-index:60;
+  background:var(--maroon);color:#fff;border-radius:999px;padding:14px 20px;
+  font-weight:700;font-size:15px;box-shadow:0 16px 30px -10px rgba(0,0,0,.5);
+  align-items:center;gap:10px;
+}
+.float-cart .badge{
+  background:var(--amber);color:#2b1600;border-radius:999px;min-width:22px;height:22px;
+  display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 6px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero{padding:36px 0 26px;}
+  .hero-grid{grid-template-columns:1fr;gap:30px;}
+  .hero-visual{order:-1;}
+  .hero-tag{left:12px;bottom:12px;}
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .order-band{padding:28px;}
+  .order-band .band-grid{grid-template-columns:1fr;gap:26px;}
+  .nav{display:none;}
+  .float-cart{display:inline-flex;}
+  section{padding:40px 0;}
+}
+@media (max-width:640px){
+  .wrap{width:min(1120px,100% - 32px);}
+  .menu-grid{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .hero-facts{gap:18px;}
+  .hero-facts strong{font-size:17px;}
+  .order-band{border-radius:22px;padding:24px 18px;}
+  .topbar-inner{padding:12px 0;}
+  .brand-name small{display:none;}
+  .cart-btn span.cart-label{display:none;}
+  .cart-btn{padding:10px 12px;}
+  .hero-tag{padding:10px 14px;}
+  .hero-tag .dot{width:32px;height:32px;font-size:17px;}
+  .success{padding:22px;}
+  body{padding-bottom:72px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">SH</span>
+      <span class="brand-name">Spice Hub<small>Pune · Since 2020</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+      🛒 <span class="cart-label">Cart</span> <span class="badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Spice Hub · Kitchen open</span>
+        <h1>Ghar jaisa swaad,<br><em>ekdam fresh.</em></h1>
+        <p class="lede">Pizza, burger ani crispy fries — thoda spice, khup chan. Pick your favourites, add them to the cart and place a demo order in a few taps.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">See the menu ↓</a>
+          <a class="btn btn-ghost" href="#order">Place an order</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>3 dishes</strong>on the menu today</div>
+          <div><strong>10 AM – 10 PM</strong>open every day</div>
+          <div><strong>Pune, MH</strong>dine-in &amp; takeaway</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" src="images/pizza.jpg" alt="A fresh cheese pizza on a slate board">
+        <div class="hero-tag">
+          <span class="dot" aria-hidden="true">🍕</span>
+          <span>
+            <strong>Pizza · ₹149</strong>
+            <span>Cheese pizza with toppings</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Our food menu</h2>
+        <p>Three things we cook really well. Tap “Add to cart” and the cart keeps the count and the total for you.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-media">
+            <img src="images/pizza.jpg" alt="Cheese pizza with toppings" loading="lazy">
+            <span class="price-pill">₹149</span>
+          </div>
+          <div class="dish-body">
+            <h3>🍕 Pizza</h3>
+            <p class="dish-desc">Cheese pizza with toppings, baked to order.</p>
+            <div class="dish-foot">
+              <span class="price">₹149</span>
+              <button class="add-btn" type="button" data-id="pizza">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-media">
+            <img src="images/burger.jpg" alt="Veg burger with fries" loading="lazy">
+            <span class="price-pill">₹99</span>
+          </div>
+          <div class="dish-body">
+            <h3>🍔 Burger</h3>
+            <p class="dish-desc">Veg burger with a soft bun and crunchy patty.</p>
+            <div class="dish-foot">
+              <span class="price">₹99</span>
+              <button class="add-btn" type="button" data-id="burger">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-media">
+            <img src="images/fries.jpg" alt="Crispy french fries in a basket" loading="lazy">
+            <span class="price-pill">₹79</span>
+          </div>
+          <div class="dish-body">
+            <h3>🍟 French Fries</h3>
+            <p class="dish-desc">Hot, salted and extra crispy. Best with ketchup.</p>
+            <div class="dish-foot">
+              <span class="price">₹79</span>
+              <button class="add-btn" type="button" data-id="fries">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="order-band">
+        <div class="band-grid">
+          <div>
+            <h2>Place your demo order</h2>
+            <p class="sub">Fill this in and we’ll show your order summary right here on the page. Nothing is sent anywhere — this page is a demo.</p>
+            <p class="sub" style="margin-bottom:0">Your cart total updates on the left of this form — open the cart to change quantities.</p>
+          </div>
+
+          <div>
+            <form id="orderForm" novalidate>
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" placeholder="e.g. Pralhad Rahekar" autocomplete="name" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Mobile number</label>
+                  <input id="phone" name="phone" type="tel" placeholder="10-digit number" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" required>
+                </div>
+                <div class="field">
+                  <label for="slot">Pickup / delivery</label>
+                  <input id="slot" name="slot" type="text" placeholder="e.g. Pickup at 8 PM" list="slotOptions">
+                  <datalist id="slotOptions">
+                    <option value="Pickup"></option>
+                    <option value="Delivery"></option>
+                  </datalist>
+                </div>
+              </div>
+              <div class="field">
+                <label for="address">Your address</label>
+                <textarea id="address" name="address" placeholder="Flat / street / area, Pune" autocomplete="street-address" required></textarea>
+              </div>
+
+              <div class="form-msg" id="formMsg" role="alert"></div>
+
+              <button class="submit-btn" type="submit">Place Order</button>
+              <p class="demo-note">Demo only — no payment, no real delivery.</p>
+            </form>
+
+            <div class="success" id="successPanel" role="status" aria-live="polite">
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <h3>Order placed!</h3>
+              <p class="sub" id="successSub">Thanks! Here is your demo order summary.</p>
+              <ul class="success-list" id="successList"></ul>
+              <div class="success-total"><span>Total</span><span id="successTotal">₹0</span></div>
+              <p class="demo-note" style="color:#8b7a70">This is a demo page — your order has not been sent to a kitchen or a delivery partner.</p>
+              <button class="success-again" id="againBtn" type="button">Place another order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div class="info-card">
+        <h2>About us</h2>
+        <p>Spice Hub has been serving good food since 2020 — everything cooked fresh, every single day.</p>
+        <p>Pizza, burgers and fries made simple and tasty, for the neighbourhood and for anyone passing through Pune.</p>
+      </div>
+      <div class="info-card" id="contact">
+        <h2>Visit / contact</h2>
+        <ul class="info-list">
+          <li><span class="ic" aria-hidden="true">📍</span><span>Pune, Maharashtra</span></li>
+          <li><span class="ic" aria-hidden="true">📞</span><span>Mobile: 9876543210</span></li>
+          <li><span class="ic" aria-hidden="true">⏰</span><span>Open 10 AM to 10 PM</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Spice Hub Restaurant · Pune, Maharashtra</p>
+    <p>Web Development Application — Mini Project · By Pralhad Rahekar</p>
+  </div>
+</footer>
+
+<button class="float-cart" id="floatCart" type="button" aria-label="Open cart">
+  🛒 Cart <span class="badge" id="floatBadge">0</span>
+</button>
+
+<div class="backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your cart</h2>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close cart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <button class="checkout-btn" id="checkoutBtn" type="button">Go to order form</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MENU = {
+    pizza:  {name: "Pizza",        price: 149, img: "images/pizza.jpg"},
+    burger: {name: "Burger",       price: 99,  img: "images/burger.jpg"},
+    fries:  {name: "French Fries", price: 79,  img: "images/fries.jpg"}
+  };
+
+  var cart = {}; // id -> qty
+
+  var els = {
+    badge: document.getElementById("cartBadge"),
+    floatBadge: document.getElementById("floatBadge"),
+    cartBtn: document.getElementById("cartBtn"),
+    floatCart: document.getElementById("floatCart"),
+    drawer: document.getElementById("drawer"),
+    backdrop: document.getElementById("backdrop"),
+    drawerClose: document.getElementById("drawerClose"),
+    cartBody: document.getElementById("cartBody"),
+    cartTotal: document.getElementById("cartTotal"),
+    checkoutBtn: document.getElementById("checkoutBtn"),
+    toast: document.getElementById("toast"),
+    form: document.getElementById("orderForm"),
+    formMsg: document.getElementById("formMsg"),
+    success: document.getElementById("successPanel"),
+    successSub: document.getElementById("successSub"),
+    successList: document.getElementById("successList"),
+    successTotal: document.getElementById("successTotal"),
+    againBtn: document.getElementById("againBtn")
+  };
+
+  function items(){
+    var out = [];
+    Object.keys(MENU).forEach(function(id){
+      if(cart[id] > 0){
+        var m = MENU[id];
+        out.push({id: id, name: m.name, price: m.price, img: m.img, qty: cart[id], line: m.price * cart[id]});
+      }
+    });
+    return out;
+  }
+
+  function count(){
+    var n = 0;
+    Object.keys(cart).forEach(function(k){ n += cart[k]; });
+    return n;
+  }
+
+  function total(){
+    return items().reduce(function(sum, it){ return sum + it.line; }, 0);
+  }
+
+  function money(n){ return "₹" + n; }
+
+  function render(){
+    var list = items();
+    var n = count();
+    els.badge.textContent = n;
+    els.floatBadge.textContent = n;
+
+    // cart body
+    if(list.length === 0){
+      els.cartBody.innerHTML =
+        '<div class="cart-empty"><span aria-hidden="true">🍽️</span>Your cart is empty.<br>Add something from the menu.</div>';
+    } else {
+      var html = "";
+      list.forEach(function(it){
+        html +=
+          '<div class="cart-line">' +
+            '<img src="' + it.img + '" alt="' + it.name + '">' +
+            '<div class="cart-line-info">' +
+              '<strong>' + it.name + '</strong>' +
+              '<span>' + money(it.price) + ' each</span>' +
+              '<div class="qty">' +
+                '<button type="button" data-act="dec" data-id="' + it.id + '" aria-label="Remove one ' + it.name + '">−</button>' +
+                '<b>' + it.qty + '</b>' +
+                '<button type="button" data-act="inc" data-id="' + it.id + '" aria-label="Add one ' + it.name + '">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="line-total">' + money(it.line) + '</div>' +
+            '<button class="remove-btn" type="button" data-act="remove" data-id="' + it.id + '" aria-label="Remove ' + it.name + ' from cart">✕</button>' +
+          '</div>';
+      });
+      els.cartBody.innerHTML = html;
+    }
+
+    els.cartTotal.textContent = money(total());
+    els.checkoutBtn.disabled = list.length === 0;
+  }
+
+  var toastTimer;
+  function toast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.classList.remove("show"); }, 2200);
+  }
+
+  function add(id, btn){
+    if(!MENU[id]) return;
+    cart[id] = (cart[id] || 0) + 1;
+    render();
+    toast(MENU[id].name + " added — " + money(total()) + " in cart");
+    if(btn){
+      var original = btn.dataset.label || btn.textContent;
+      btn.dataset.label = original;
+      btn.textContent = "Added ✓";
+      btn.classList.add("added");
+      setTimeout(function(){
+        btn.textContent = original;
+        btn.classList.remove("added");
+      }, 1200);
+    }
+    els.cartBtn.classList.add("bump");
+    setTimeout(function(){ els.cartBtn.classList.remove("bump"); }, 180);
+  }
+
+  function changeQty(id, delta){
+    if(!cart[id]) return;
+    cart[id] += delta;
+    if(cart[id] <= 0) delete cart[id];
+    render();
+  }
+
+  function removeItem(id){
+    delete cart[id];
+    render();
+    toast(MENU[id].name + " removed from cart");
+  }
+
+  // add-to-cart buttons
+  document.querySelectorAll(".add-btn").forEach(function(b){
+    b.addEventListener("click", function(){ add(b.dataset.id, b); });
+  });
+
+  // quantity / remove inside cart
+  els.cartBody.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]");
+    if(!b) return;
+    var id = b.dataset.id;
+    if(b.dataset.act === "inc") changeQty(id, 1);
+    if(b.dataset.act === "dec") changeQty(id, -1);
+    if(b.dataset.act === "remove") removeItem(id);
+  });
+
+  // drawer open / close
+  function openDrawer(){
+    els.drawer.classList.add("open");
+    els.backdrop.classList.add("open");
+    els.drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeDrawer(){
+    els.drawer.classList.remove("open");
+    els.backdrop.classList.remove("open");
+    els.drawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  els.cartBtn.addEventListener("click", openDrawer);
+  els.floatCart.addEventListener("click", openDrawer);
+  els.drawerClose.addEventListener("click", closeDrawer);
+  els.backdrop.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") closeDrawer();
+  });
+
+  els.checkoutBtn.addEventListener("click", function(){
+    closeDrawer();
+    document.getElementById("order").scrollIntoView({behavior: "smooth", block: "start"});
+    document.getElementById("name").focus({preventScroll: true});
+  });
+
+  // order form
+  els.form.addEventListener("submit", function(e){
+    e.preventDefault();
+    els.formMsg.className = "form-msg";
+    els.formMsg.textContent = "";
+
+    if(!els.form.checkValidity()){
+      els.formMsg.className = "form-msg error";
+      els.formMsg.textContent = "Please fill your name, a 10-digit mobile number and your address.";
+      var firstInvalid = els.form.querySelector(":invalid");
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var list = items();
+    if(list.length === 0){
+      els.formMsg.className = "form-msg error";
+      els.formMsg.textContent = "Your cart is empty — add a dish from the menu above first.";
+      els.formMsg.scrollIntoView({behavior: "smooth", block: "center"});
+      return;
+    }
+
+    var name = document.getElementById("name").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var slot = document.getElementById("slot").value.trim();
+
+    var rows = "";
+    list.forEach(function(it){
+      rows += "<li><span>" + it.qty + " × " + it.name + "</span><span>" + money(it.line) + "</span></li>";
+    });
+    els.successList.innerHTML = rows;
+    els.successTotal.textContent = money(total());
+    els.successSub.textContent =
+      "Thanks " + name + "! We have your number " + phone +
+      (slot ? " and note “" + slot + "”" : "") + ". Here is your demo order:";
+
+    els.form.style.display = "none";
+    els.success.classList.add("show");
+    els.success.scrollIntoView({behavior: "smooth", block: "center"});
+
+    cart = {};
+    render();
+  });
+
+  els.againBtn.addEventListener("click", function(){
+    els.success.classList.remove("show");
+    els.form.style.display = "";
+    els.form.reset();
+    els.formMsg.className = "form-msg";
+    els.formMsg.textContent = "";
+    document.getElementById("menu").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
